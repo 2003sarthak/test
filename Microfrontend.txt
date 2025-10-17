@@ -1,0 +1,51 @@
+Understanding Micro Frontends in Angular
+This document summarizes the key concepts and understanding of Micro Frontends based on the discussion. It provides an organized explanation of how micro frontend architecture works, including routing, integration, data handling, and API interaction — all focused within the Angular ecosystem.
+1. Overview of Micro Frontends
+Micro Frontends is an architectural approach where a large frontend application is split into smaller, independent pieces that can be developed, deployed, and maintained separately by different teams. Each micro frontend (MFE) can be built using its own framework or version (e.g., Angular, React), and they are later integrated into a host application.
+2. Host Application and Routing Configuration
+In Angular-based micro frontends, the host application primarily handles routing. The structure of the host remains mostly the same as a monolithic Angular app, with the main change being in the routing configuration. Instead of loading local modules or components, the host dynamically loads remote modules from deployed micro frontends.
+The host uses Angular's RouterOutlet just like before. However, routing is configured using the `loadRemoteModule()` function from '@angular-architects/module-federation'. This function dynamically loads remote modules at runtime without requiring a page reload.
+Example routing setup in the host application:
+loadChildren: () => loadRemoteModule({
+    type: 'module',
+    remoteEntry: 'https://product.example.com/remoteEntry.js',
+    exposedModule: './ProductModule'
+}).then(m => m.ProductModule)
+3. Role of remoteEntry.js
+The remoteEntry.js file is generated when a micro frontend is built using Webpack Module Federation. It acts as the entry point that exposes the modules or components from a micro frontend, allowing the host application (and potentially other MFEs) to load and use them dynamically. Each micro frontend has its own remoteEntry.js that defines what it exposes to the outside world.
+4. Data Communication Between Micro Frontends
+Each micro frontend is designed to be independent, so direct data sharing between MFEs is usually minimal. However, data can still be shared through several approaches such as: 
+• Using a shared state library (like Redux or NgRx store shared as an npm package).
+• Using browser storage (localStorage or sessionStorage).
+• Using custom events or a shared service exposed via Module Federation.
+The key principle is independence: each MFE manages its own state and only communicates when necessary, often through a shared layer or cross-frontend communication channel.
+5. Backend API Handling
+Each micro frontend handles backend API calls just like a normal Angular application using HttpClient. There is no special mechanism required for calling APIs in a micro frontend architecture. Each MFE can have its own dedicated backend or use a shared API gateway.
+Common patterns include:
+• Each MFE calls its own backend microservice (full autonomy).
+• All MFEs call through a shared API gateway (common entry point).
+• Shared Angular libraries for common logic like authentication or logging.
+6. Navbar and Page Behavior
+In a micro frontend application, the navigation bar (navbar) is typically placed in the host application. The router-outlet in the host dynamically loads the required micro frontend without refreshing the page. This ensures a seamless single-page application experience similar to a monolithic app. There is no need to re-write the navbar or footer in every MFE; these can be centralized in the host.
+7. Summary
+Key differences and similarities between Monolithic and Micro Frontend Angular apps:
+Aspect
+Micro Frontend Behavior
+Routing
+Handled in host using loadRemoteModule() to fetch remote modules.
+Page Reloads
+No reloads; works as a single-page application.
+Navbar
+Centralized in the host application.
+APIs
+Each MFE calls its own backend using HttpClient.
+Deployment
+Independent build and deploy per MFE.
+
+8. Revision Questions
+Some key revision and discussion questions:
+1. Which extension or library can be used to share data between micro frontends (e.g., Redux, NgRx, shared services)?
+2. Which tool or service is used to integrate micro frontends with the host application? (Answer: Webpack Module Federation)
+3. What is the main technology stack for micro frontend implementation discussed here? (Answer: Angular)
+4. How are backend services integrated in each micro frontend?
+5. What are common ways to communicate data between micro frontends?
