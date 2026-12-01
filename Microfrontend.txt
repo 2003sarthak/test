@@ -1,144 +1,100 @@
-Understanding and Implementing Micro Frontends in Angular
-1. Overview
+Create a 60-second, high-quality, original 3D animated children's short film titled "Bobo and the Magical Umbrella."
 
-Micro Frontend architecture allows multiple independent frontend applications (built with different frameworks like Angular, React, or Vue) to work together as one cohesive app. 
-Each micro frontend can be developed, deployed, and scaled independently while integrating seamlessly at runtime using Webpack Module Federation.
+**VIDEO SPECIFICATIONS**
 
+- Aspect ratio: 9:16 vertical.
+- Resolution: 1080 × 1920.
+- Frame rate: 30 FPS.
+- Target audience: Children aged 3–8 years.
+- Style: Colourful, cinematic 3D cartoon animation with adorable expressive animals, soft lighting, rounded character designs and magical forest environments.
+- Spoken language: Simple Hindi.
+- Mood: Playful, magical, heartwarming and cheerful.
 
-2. Core Concepts
+**CHARACTERS**
 
-- **Host (Shell App):** The main Angular app that loads other micro frontends dynamically.
-- **Remote Apps:** Independent Angular apps that expose modules via Module Federation.
-- **remoteEntry.js:** Auto-generated file by Webpack that defines what a remote exposes.
-- **Shared Dependencies:** Common libraries like Angular core modules shared between host and remotes.
+Bobo: An adorable honey-brown baby bear with fluffy fur, a cream-coloured belly, round ears, large expressive brown eyes and a mustard-yellow scarf. He is curious, innocent and kind-hearted.
 
+Mimi: A small white fluffy rabbit with pink inner ears, violet eyes and lavender-purple dungarees.
 
-3. Data Communication Between Micro Frontends
+Golu: A cute sky-blue baby elephant with oversized ears, a small trunk and a red backpack.
 
-Micro frontends can share data using various methods such as:
-- Shared Angular services (using dependency injection with providedIn: 'root')
-- RxJS Subjects or BehaviorSubjects for event-based communication
-- Custom Event Bus or message-passing systems
-- Shared state management libraries (e.g., NgRx or Redux)
+Chiku: A playful light-brown baby monkey with a cream-coloured face, curled tail and green cap.
 
+Maintain identical character appearance, clothing, body proportions, fur colours and voice characteristics throughout the entire video.
 
-4. Routing in Micro Frontends
+**ENVIRONMENT**
 
-In a monolithic Angular app, routing loads local components. 
-In a micro frontend setup, routing in the host dynamically loads remote modules using `loadRemoteModule()`.
+An enchanted forest with giant mango trees, colourful mushrooms, small flowers, green grass, butterflies, a winding woodland path and soft magical sunlight. The environment should feel welcoming and safe for small children.
 
+**STORY AND SCENE DIRECTIONS**
 
+00:00–00:06: Bobo happily walks through the forest, humming a cheerful tune. Butterflies fly around him. A raindrop suddenly lands on his nose. He looks up with an adorable surprised expression.
 
-Example:
-const routes: Routes = [
-  {
-    path: 'products',
-    loadChildren: () =>
-      loadRemoteModule({
-        type: 'module',
-        remoteEntry: 'http://localhost:4201/remoteEntry.js',
-        exposedModule: './ProductsModule',
-      }).then(m => m.ProductsModule),
-  }
-];
+Dialogue — Bobo: "Arey! Baarish?"
 
+00:06–00:12: Gentle rain begins falling. Bobo runs towards a large tree and discovers a glowing golden-yellow umbrella beside its roots. His eyes widen with excitement. He opens the umbrella, releasing tiny magical golden sparkles.
 
-5. Converting a Monolithic Angular Application into a Micro Frontend Setup
+Dialogue — Bobo: "Waah! Kitna sundar chhata!"
 
-To transform a traditional monolithic Angular application into a micro frontend architecture, 
-you primarily need to reorganize the application structure, introduce module federation for dynamic integration, 
-and make some routing and build configuration changes.
+00:12–00:20: Bobo sees Mimi the rabbit sitting beneath a small leaf, shivering in the rain. He smiles warmly and invites her underneath his umbrella.
 
+Dialogue — Bobo: "Mimi, mere chhate ke neeche aa jao!"
 
-Step 1: Project Structure Changes
+The moment Mimi joins him, the umbrella magically expands. Both characters look surprised and laugh.
 
-- Split the main project into multiple smaller Angular apps (e.g., Products, Cart, Orders).
-- Each has its own `angular.json`, `package.json`, and `webpack.config.js`.
-- One serves as **Host (Shell)** and others as **Remotes**.
+Dialogue — Mimi: "Waah! Jaadu!"
 
+00:20–00:28: They encounter Golu, the little blue elephant, sitting sadly beside the forest path. Bobo and Mimi invite him underneath the umbrella. It expands again with beautiful golden particles.
 
-Step 2: Webpack Configuration
+Dialogue — Golu: "Thank you, Bobo!"
 
-Each project must be configured with Webpack Module Federation to enable independent builds and runtime integration.
+Golu happily wiggles his ears.
 
+00:28–00:36: Chiku the monkey gently jumps down from a low tree branch, holding a tiny leaf above his head. He asks to join his friends. The umbrella expands into a giant golden umbrella.
 
-👉 Host (`webpack.config.js`):
+Dialogue — Chiku: "Mere liye bhi jagah hai?"
 
-remotes: {
-  productsApp: "productsApp@http://localhost:4201/remoteEntry.js",
-  cartApp: "cartApp@http://localhost:4202/remoteEntry.js"
-}
+Dialogue — Bobo: "Sabke liye jagah hai!"
 
+All four friends laugh.
 
-👉 Remote (`webpack.config.js`):
+00:36–00:44: The animals happily walk together beneath the huge magical umbrella. The rain gradually stops. Golden sunlight passes through the clouds, and a beautiful rainbow appears.
 
-name: "productsApp",
-filename: "remoteEntry.js",
-exposes: {
-  "./ProductsModule": "./src/app/products/products.module.ts",
-}
+Dialogue — Mimi: "Dekho, rainbow!"
 
+00:44–00:56: All four friends happily dance in a flower-filled forest clearing beneath the rainbow. Bobo gently swings his paws, Mimi hops, Golu moves his ears and Chiku performs a funny dance.
 
-Step 3: Routing Configuration
+Play an original cheerful children's song:
 
-In the host application's `app-routing.module.ts`, replace local imports with `loadRemoteModule()` references.
+"Bobo Bobo pyara bear,
+Sabke sang woh karta share!
+Khushiyan baanto, pyaar badhao,
+Milkar gaao, milkar naacho!"
 
+00:56–01:00: Bobo smiles and waves towards the camera. His friends stand beside him. Golden magical sparkles form a small heart above the umbrella.
 
+Narrator: "Khushiyan baantne se badhti hain!"
 
-const routes: Routes = [
-  {
-    path: 'cart',
-    loadChildren: () =>
-      loadRemoteModule({
-        type: 'module',
-        remoteEntry: 'http://localhost:4202/remoteEntry.js',
-        exposedModule: './CartModule',
-      }).then(m => m.CartModule),
-  }
-];
+End with a cheerful musical chime.
 
+**ANIMATION REQUIREMENTS**
 
-Step 4: Shared Libraries and State Management
+Use smooth character movements, natural blinking, expressive eyes, realistic soft-body movement, playful facial expressions, synchronized mouth movements during dialogue and gentle cinematic camera tracking.
 
-If common services or models are required across micro frontends:
-- Create a shared library in `/libs/shared/`
-- Use dependency injection (`providedIn: 'root'`)
-- Optionally use RxJS subjects or an event bus
+Show emotional transitions clearly: happiness, surprise, concern, kindness, excitement and celebration.
 
+Keep characters fully visible during important actions. Avoid excessive zooming or fast camera movement.
 
-Step 5: Angular 19 Compatibility Notes
+**AUDIO REQUIREMENTS**
 
-- Ensure all apps use Angular 19.x for compatibility.
-- Use `@angular-architects/module-federation@^19.0.0` for Webpack integration.
-- If using esbuild instead of Webpack, use `@angular-architects/native-federation`.
+Use cheerful cartoon voices, clear Hindi pronunciation, gentle rainfall, birds chirping, magical chimes, soft footsteps, cheerful animal laughter and original background music.
 
+Background music should feature ukulele, xylophone, soft piano, bells and gentle percussion.
 
-6. Summary of Required Changes
+Keep dialogue louder than background music. Avoid loud or frightening sound effects.
 
-| Area | Change | Description |
-|------|---------|-------------|
-| app-routing.module.ts | ✅ | Replace local modules with remote modules |
-| webpack.config.js | ✅ | Add host/remotes configuration |
-| app.module.ts | ❌ | Minimal change |
-| Navbar/Footer | ⚙️ | Optional: can be separate remotes |
-| Shared Services | ⚙️ | Use shared libs or RxJS |
+**NEGATIVE REQUIREMENTS**
 
+No horror, no violence, no frightening faces, no distorted anatomy, no extra limbs, no changing character clothes, no inconsistent character sizes, no flickering, no unnatural movement, no copyrighted cartoon characters, no copyrighted songs, no watermarks, no unnecessary text and no abrupt scene transitions.
 
-7. Common Review Questions
-
-1. Which extension/library is used for integration?  
-   → @angular-architects/module-federation or @angular-architects/native-federation
-
-2. What manages the integration between host and remotes?  
-   → Webpack Module Federation runtime
-
-3. Which Angular version should all micro frontends use?  
-   → Same major version (e.g., Angular 19.x)
-
-4. How is data shared between micro frontends?  
-   → Shared services, RxJS, or event bus
-
-5. Can Navbar/Footer be a separate micro frontend?  
-   → Yes, if reused across applications
-
-
+Deliver a coherent, emotionally engaging animated children's story with a clear beginning, problem, magical discovery, resolution and positive moral lesson.
